@@ -25,11 +25,11 @@ const MODULE_ID = manifest.name
 const HEADER = `/**
  * Browser half of the account avatar bundle.
  *
- * Adds a "Profile picture" page to Settings and repaints the sidebar account
- * launcher's avatar with the user's own image. The launcher seat itself stays
- * with the shipped account menu; this module only overrides the avatar paint
- * through one scoped stylesheet, so sign-in, notifications and the account
- * menu keep working untouched.
+ * Embeds an avatar editor inside Settings → Account & balance and repaints the
+ * sidebar account launcher's avatar with the user's own image. The launcher
+ * seat itself stays with the shipped account menu; this module only overrides
+ * the avatar paint through one scoped stylesheet, so sign-in, notifications and
+ * the account menu keep working untouched.
  */
 window.__ModuleLoader__.load({
   id: '${MODULE_ID}',

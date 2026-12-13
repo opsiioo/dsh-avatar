@@ -9,4 +9,4 @@
 - 按钮与卡片使用宿主主题变量，Marathon 皮肤与原生主题下一致，不会错位
 
 安装：DSH →「插件」→「添加插件」→ 粘贴
-`https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.1.tgz`
+`https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.3.tgz`

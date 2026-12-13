@@ -25,7 +25,7 @@
 DSH →「插件」→「添加插件」→ 粘贴：
 
 ```
-https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.1.tgz
+https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.3.tgz
 ```
 
 安装后点「立即启用」。
