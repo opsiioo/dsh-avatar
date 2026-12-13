@@ -1,6 +1,6 @@
 {
   "name": "dsh-avatar",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "type": "module",
   "description": "DSH account avatar editor, embedded in Settings - Account & balance: upload, crop, history, and a continuous circle-to-square corner slider. Built for DSH 0.3.",
   "license": "MIT",
@@ -38,7 +38,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "icon.png"
   ],
   "scripts": {
     "build": "node build.mjs",

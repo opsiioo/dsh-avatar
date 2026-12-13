@@ -25,10 +25,12 @@
 DSH →「插件」→「添加插件」→ 粘贴：
 
 ```
-https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.3.tgz
+https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.4.tgz
 ```
 
 安装后点「立即启用」。
+
+> 若界面里没出现编辑器、或侧栏头像没有变化，请**完全退出 DSH 再启动**一次：客户端模块在 Web 应用启动时装配。
 
 **方式二：仓库地址**
 

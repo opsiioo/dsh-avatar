@@ -79,9 +79,20 @@
         const [host, setHost] = useState(null)
         useEffect(() => {
           let current = null
+          // The settings page is localized, so a label regex alone would miss every language the
+          // bundle ships. Prefer structural hooks (the account avatar element itself), then any
+          // label that names the account/balance page, then the avatar class the host uses there.
+          const ACCOUNT_LABEL = /account|balance|konto|guthaben|compte|solde|cuenta|saldo|conta|アカウント|残高|계정|账号|账户|余额/i
+          const inDialog = (el) => !!el.closest('dialog,[role="dialog"]')
+          const findSection = () => {
+            const sections = [...document.querySelectorAll('section')].filter(inDialog)
+            return sections.find((el) => el.querySelector('[data-avatar-status]'))
+              || sections.find((el) => ACCOUNT_LABEL.test(el.getAttribute('aria-label') || ''))
+              || sections.find((el) => el.querySelector('[class*="_avatar"]'))
+              || null
+          }
           const locate = () => {
-            const section = [...document.querySelectorAll('section[aria-label]')]
-              .find(el => /账号|账户|余额|account|balance/i.test(el.getAttribute('aria-label') || ''))
+            const section = findSection()
             if (!section) return
             let node = section.querySelector('[data-account-avatar-host]')
             if (!node) {

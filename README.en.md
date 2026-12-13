@@ -25,10 +25,12 @@ Replaces the account avatar at the bottom of the DeepSeek Harness sidebar with a
 DSH → **Plugins** → **Add plugin** → paste:
 
 ```
-https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.3.tgz
+https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.4.tgz
 ```
 
 Then click **Enable now**.
+
+> If the editor does not appear, or the sidebar avatar is unchanged, **fully quit and relaunch DSH**: client modules are composed when the web app boots.
 
 **Option 2 — Repository URL**
 
