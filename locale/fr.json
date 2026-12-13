@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Avatar personnalisé",
-    "description": "Remplace l'avatar de la barre latérale par le vôtre : importez, recadrez, il reste.",
+    "description": "Importez votre image dans Réglages → Compte et solde et remplacez l'avatar de la barre latérale : recadrage par glisser, jusqu'à 100 éléments d'historique, coins réglables au curseur, suppression groupée. Uniquement sur cet appareil.",
     "detail": "docs/DETAIL.md"
   }
 }

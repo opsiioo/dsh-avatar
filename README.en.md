@@ -25,7 +25,7 @@ Replaces the account avatar at the bottom of the DeepSeek Harness sidebar with a
 DSH → **Plugins** → **Add plugin** → paste:
 
 ```
-https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.4.tgz
+https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.5.tgz
 ```
 
 Then click **Enable now**.

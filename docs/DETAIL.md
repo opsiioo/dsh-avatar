@@ -9,4 +9,4 @@ Replaces the sidebar avatar with a picture you upload. The editor is **embedded 
 - Buttons and cards follow the host theme tokens, so they stay aligned under the Marathon skin and the stock theme
 
 Install: DSH → Plugins → Add plugin → paste
-`https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.4.tgz`
+`https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.5.tgz`

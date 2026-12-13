@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Avatar personalizado",
-    "description": "Substitui o avatar da barra lateral pelo seu: envie, recorte e ele fica salvo.",
+    "description": "Envie sua imagem em Configurações → Conta e saldo e substitua o avatar da barra lateral: recorte arrastando, até 100 no histórico, cantos ajustáveis no controle deslizante e exclusão em lote. Só neste dispositivo.",
     "detail": "docs/DETAIL.md"
   }
 }
