@@ -50,3 +50,11 @@
 ## 已知失效条件
 
 DSH 改了账号菜单结构就会失效：菜单按钮不再带 `aria-haspopup`，或头像位不再是「带图标的方形 span」。这时自定义标记打不上，替换停止生效 —— 不会报错，只是显示回原生头像。
+
+## 0.3 适配（本 fork 的改动）
+
+- **设置入口**：不再向 `settings.section` 注册页面，改为常驻组件挂进 `shell.overlay`，用 `createPortal` 塞进账号页的 `section[aria-label]`（匹配 账号 / 账户 / 余额 / Account / Balance），并追加 `[data-account-avatar-host]` 容器。宿主重新渲染不会删掉这个外来节点；页面关闭时 portal 随宿主卸载。
+- **卡片布局**：左侧 72px 预览 + 右侧名称与操作行，滑杆单独一行；原右侧 96px「侧栏效果」预览已删除，待应用的图片直接在 72px 预览里显示。
+- **圆角只有一处真相**：组件状态 `radius`（0–100，0=正圆 50%，100=方形 0）。预览用内联 `border-radius`；账号页原生头像不归我们 inline 控制，走 `:root{--ast-radius}`，由 `setAvatarPaint()` 在滑块变化时写入。**不要再用带 `!important` 的 CSS 变量规则去覆盖预览**，否则会和内联值打架（曾出现滑杆在左端、预览仍是圆角方形）。
+- **按钮样式**：不使用 `--dsw-alias-brand-primary` 填充，统一成 `--dsw-alias-border-l2` 描边按钮；原生主题下品牌色接近白色，填充会导致白底白字。
+- **宿主同步**：宿主仍只接受 circle / rounded / square 三档，滑块跨档（≤10、≥90、中间）时才发一次 `mutate('shape')`，避免拖动时连续请求。

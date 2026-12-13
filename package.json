@@ -1,8 +1,8 @@
 {
   "name": "dsh-avatar",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
-  "description": "Account avatar editor for DeepSeek Harness: upload, crop, history, and a continuous corner slider, embedded inside Settings - Account & balance.",
+  "description": "DSH account avatar editor, embedded in Settings - Account & balance: upload, crop, history, and a continuous circle-to-square corner slider. Built for DSH 0.3.",
   "license": "MIT",
   "author": "opsiioo",
   "keywords": [

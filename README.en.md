@@ -1,170 +1,160 @@
 # dsh-avatar
 
 <p align="center">
-  🌐 <b>English</b> &nbsp;·&nbsp; <a href="README.md">简体中文</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
+  🌐 <b>English</b> &nbsp;·&nbsp; <a href="README.md">简体中文</a>
 </p>
 
-> **Fork note**: derived from [LunateTy/dsh-account-avatar](https://github.com/LunateTy/dsh-account-avatar) (MIT), adapted for **DSH 0.3.0-rc.1**:
-> the editor now lives inside Settings → Account & balance (no separate settings entry); the shape picker became a continuous corner slider; buttons and cards follow the host theme instead of brand colours, so they stay aligned across skins.
+> **Fork note**: this project is derived from [LunateTy/dsh-account-avatar](https://github.com/LunateTy/dsh-account-avatar) (MIT) and was reworked for **DSH 0.3.0-rc.1**:
+> the editor is no longer a separate "Avatar" settings page — it is **embedded in Settings → Account & balance**, right under the balance card;
+> the three-way shape picker became a **continuous corner slider**; buttons and cards use the host theme tokens, so they stay aligned across skins.
 
-
-Replaces the avatar at the bottom of the DeepSeek Harness sidebar with a picture you upload, and lets you set your own nickname.
-
-![Settings → Avatar, a picture pre-selected but not applied yet](https://raw.githubusercontent.com/LunateTy/dsh-account-avatar/main/assets/panel-1.png)
+Replaces the account avatar at the bottom of the DeepSeek Harness sidebar with a picture you upload, and lets you set your own nickname.
 
 ## Features
 
-The sidebar shows whatever your DeepSeek account says. Sign in with WeChat, or bind WeChat to the account, and that is your WeChat profile picture — and while the account is signed in that way, DSH offers no separate avatar setting.
-
-DSH has no setting for this: the seat reads `AccountProfile.avatarUrl`, which is read-only, and the account service exposes no setter. This plugin paints your own picture and name over that one element, on this device only.
+- **Upload / replace / reset**: PNG, JPEG, WebP, GIF up to 12 MB; drag to position, zoom, saved as 256×256.
+- **Continuous corner slider**: circle on the left, square on the right, everything in between; applies live to the preview, the sidebar avatar and the account card avatar.
+- **History**: up to 100 avatars; preselect, apply, bulk delete.
+- **Custom name**: click the name to edit, up to 24 characters, local to this device.
+- **Theme-agnostic**: buttons, cards and dialogs use the host's `--dsw-alias-*` tokens, so they look the same under the Marathon skin and the stock DSH theme.
 
 ## Install
 
-```sh
-dsh plugin --profile web add dsh-account-avatar
+**Option 1 — Plugins page (recommended)**
+
+DSH → **Plugins** → **Add plugin** → paste:
+
+```
+https://raw.githubusercontent.com/opsiioo/dsh-avatar/main/dsh-avatar-0.3.1.tgz
 ```
 
-Until it is published to npm, install straight from a checkout:
+Then click **Enable now**.
 
-```sh
-dsh plugin --profile web add /path/to/dsh-account-avatar
+**Option 2 — Repository URL**
+
+```
+https://github.com/opsiioo/dsh-avatar
 ```
 
-Reload the page afterwards.
+**Option 3 — CLI**
 
-## What you see in each account state
+```sh
+dsh plugin --profile web add https://github.com/opsiioo/dsh-avatar
+```
 
-The plugin paints over DSH's own avatar seat, so what it can show depends on what that seat currently is. DSH has three account states, and each behaves differently:
+> This plugin overlaps with upstream `dsh-account-avatar`. Enable **one of them**, otherwise both rewrite the same avatar slot.
 
-| | Signed out | Signed in, no WeChat | Signed in with WeChat |
-|---|---|---|---|
-| **Sidebar avatar** | The plugin **inserts** a seat of its own and paints your picture | Your picture | Your picture |
-| **Sidebar name** | Always reads `Not signed in` | Your custom name, else the masked contact (`1XX******XX`) | Your custom name, else your WeChat nickname |
-| **With no picture uploaded** | Grey person icon | Grey person icon | **Your WeChat picture** |
-| **Settings first line** | `Not signed in` | Masked contact | WeChat nickname |
-| **The `@` line** | Hidden | **Hidden** | Shows `@nickname` |
+## Usage
 
-### Signed out
+Open **Settings → Account & balance**. The editor sits under the balance card, on the same page as the account and balance cards.
 
-DSH renders no avatar element here at all — the button holds an ellipsis and a "More" label. The plugin appends a 24×24 seat (ordered first with `order:-1`, which leaves React's child indexes untouched) and hides the ellipsis.
+### Changing the picture
 
-- Avatar: your uploaded picture; the grey person icon when nothing is uploaded
-- Name: **always `Not signed in`**, never a name from the account that signed out
-- Both the picture and the name are kept, and come back when you sign in again
+1. Click **Upload** (shows **Replace** when a picture exists) and pick an image;
+2. Drag to position, zoom with the wheel or the slider, click **Save**;
+3. Click **Apply** to use it; **Reset** goes back to the account's original avatar.
 
-### Signed in without WeChat
+Images are processed locally and never uploaded.
 
-Such an account has **no Platform nickname** (`id_profile` is `null`), so DSH itself falls back to the masked phone number.
+### Corner slider
 
-- Avatar: your picture; the grey person icon when nothing is uploaded
-- Name: your custom name, else the masked contact
-- **No `@` line**
+The slider has its own row below the buttons:
 
-### Signed in with WeChat
+| Slider | Radius | Shape |
+|---|---|---|
+| far left (0) | 50% | circle |
+| middle (50) | 25% | rounded square |
+| far right (100) | 0 | square |
 
-Platform returns both the nickname and the picture.
+- Applies to the 72 px preview, the real sidebar avatar and the account card avatar;
+- History thumbnails keep a fixed small radius;
+- Live update, no Apply needed;
+- Stored in `localStorage['dsh.account-avatar.radius.v3']`.
 
-- Avatar: your picture; **your WeChat picture** when nothing is uploaded — which is the reason this plugin exists
-- Name: your custom name, else the WeChat nickname
-- The `@nickname` line appears
-
-On an account switch the plugin fingerprints the identity by its masked contact, so the cache is dropped and the previous account's name never lingers in the sidebar.
-
-## Use
-
-Open **Settings** (`Ctrl+Alt+,`, or click the sidebar avatar → Settings) → **Avatar**.
-
-### Change the picture
-
-1. **Upload** — PNG, JPEG, WebP or GIF, up to 12 MB
-2. Drag to reposition, scroll or use the slider to zoom
-3. **Save**
-
-The picture is stored as 256×256 and processed on this device only.
+The host only understands three shapes (circle / rounded / square), so a `shape` sync is sent only when the slider crosses a bucket (≤10, ≥90, in between).
 
 ### History
 
-Every save is kept, up to **100** pictures:
+Every save is appended to the history, up to **100** entries:
 
-- Click a thumbnail to **pre-select** it: the right-hand preview switches immediately, the left preview and the sidebar do **not** change
-- Click **Apply** under the left preview to actually use it
-- Solid blue ring = in use, dashed blue ring = pre-selected
-- Past 100, the **oldest** entry is dropped; the one in use is never dropped
-
-![A pre-selected entry: the right preview shows it, the caption reads "not applied yet"](https://raw.githubusercontent.com/LunateTy/dsh-account-avatar/main/assets/panel-2.png)
+- Click a thumbnail to **preselect** it — the preview switches, the sidebar does not;
+- Click **Apply** to commit it (preview, sidebar and account card all change);
+- The active image has a solid blue frame, the preselected one a dashed frame;
+- When full, the **oldest** entry is dropped; the active one is never dropped.
 
 ### Bulk actions
 
-**Bulk actions** in the history header enters selection mode:
+Click **Bulk actions** in the history header:
 
-- Each thumbnail gets a check circle
-- **Select all** / **Delete selected (n)** / **Cancel**
-- Deleting the entry in use falls back to the newest remaining one; delete them all and the account picture comes back
-
-![Selection mode with two entries checked and "Delete selected (2)" ready](https://raw.githubusercontent.com/LunateTy/dsh-account-avatar/main/assets/panel-3.png)
-
-### Shape
-
-Three options, applied globally to the sidebar avatar and the right preview (history thumbnails stay rounded squares):
-
-| Shape | Radius |
-|---|---|
-| Circle | 50% |
-| Rounded | 26% |
-| Square | 10% |
-
-Circle by default, matching the shipped look.
+- Each thumbnail gets a checkbox;
+- **Select all** / **Delete selected (n)** / **Cancel**;
+- Deleting the active image falls back to the newest remaining one; deleting everything falls back to the account avatar.
 
 ### Name
 
-The first line is your name — **click it to edit**:
+- Default follows the account: WeChat nickname, masked phone number, or "Not signed in";
+- Enter or blur saves, Esc cancels, up to 24 characters;
+- Empty falls back to the default;
+- Stored in this browser only.
 
-- The default follows the account state (see the table above): WeChat nickname, masked contact, or `Not signed in`
-- Enter or blur saves, Esc cancels, 24 characters max
-- Clearing it falls back to that same default
-- The sidebar label follows whatever is shown here
-- The name lives in **this browser**, never in the account
+If another plugin also rewrites the same name, a warning appears in the card and this plugin steps aside.
 
-If another plugin also rewrites that label, Settings shows an amber warning next to the name and this plugin steps aside instead of fighting.
+## Account states
 
-## Where it is stored
+| | Signed out | Signed in, no WeChat | Signed in with WeChat |
+|---|---|---|---|
+| **Sidebar avatar** | plugin inserts a slot | your uploaded picture | your uploaded picture |
+| **Sidebar name** | always "Not signed in" | custom name or masked phone | custom name or WeChat nickname |
+| **No upload yet** | grey person glyph | grey person glyph | WeChat avatar |
+| **`@` line** | hidden | hidden | `@nickname` |
 
-Pictures and names stay on this machine; nothing is uploaded anywhere.
+Account changes are detected with the masked contact as an identity fingerprint, so a previous account's name never leaks into the sidebar.
 
-**Two stores, chosen by what the shell can do:**
+## Differences from upstream 0.2.1
 
-- **Host library** — `$DSH_HOME/account-avatar/avatars.json` (up to 100 pictures). The Host half reads and writes it through `GET/POST /account-avatar/api/state|mutate` plus `GET /account-avatar/api/image`, all passing the same `connection.requestRejection` check the shipped loopback routes use. Used **only when the shell actually mounts HTTP routes.**
-- **Browser library** — `localStorage['dsh.account-avatar.library.v1']`. Desktop loads the UI over its own `dsh-app:` scheme, where a relative `/api/...` request has no handler; uploads then **fall back here automatically** with the same features.
+1. `engines.dsh` relaxed to `^0.3.0-rc.1`;
+2. Status bridge: accessing `uiSession.sessionStatus` directly throws in 0.3, so it now uses try/catch plus `child.get('uiSession.sessionStatus')`, falling back to `ctx.sessions.list` and `pendingInteractions`;
+3. The separate "Avatar" settings section is gone; the editor is portaled into the Account & balance page;
+4. Shape picker replaced by a continuous corner slider (local `radius.v3`, host still stores one of three shapes);
+5. The 96 px "sidebar preview" stage was removed; the pending image now shows in the 72 px preview;
+6. Buttons share one outlined style instead of a brand-colour fill (which rendered as white-on-white in the stock theme);
+7. Cards follow the account page metrics (0.5 px stroke, `--dsw-radius-xl`, same fill).
 
-The Host routes are probed once at startup: reachable means the Host library, unreachable means the browser library, and the page behaves identically either way.
+## Storage
 
-**Who can see it.** Both stores are scoped to the **DSH profile**, not to the
-account signed in to DSH. Signing in as someone else shows the same history, and
-any browser authorised to reach this Host can read it through those routes — the
-routes are authenticated, but they answer for the profile rather than for one
-account. Nothing leaves the machine. If that distinction matters, delete the
-history before handing the machine or the profile to someone else; **Reset to
-default** clears the picture in use, and the browser library can be cleared
-under Settings.
+Images and names stay on this machine.
 
-**Other browser copies (so the first painted frame is already right):**
+- **Host library**: `$DSH_HOME/account-avatar/avatars.json` (up to 100), read/written through `GET/POST /account-avatar/api/state|mutate` and `GET /account-avatar/api/image`, all behind `connection.requestRejection`; used only when the shell actually exposes HTTP routes.
+- **Browser library**: `localStorage['dsh.account-avatar.library.v1']`. Desktop loads the UI over a custom `dsh-app:` protocol with no `/api/...` handler, so uploads land here automatically; behaviour is identical.
 
-- `localStorage['dsh.account-avatar.v2']` — the current picture
-- `localStorage['dsh.account-avatar.shape.v2']` — the shape
-- `localStorage['dsh.account-avatar.name.v1']` — the custom name
-- `localStorage['dsh.account-avatar.account.v2']` — cached account identity (name plus masked contact)
+The host route is probed once at startup; whichever store is reachable is used.
 
-Each picture is kept twice: a 256×256 original (for display, usually 20–60 KB) and a 96×96 thumbnail (for the list, about 4 KB), so opening Settings does not pull the whole library.
+Other browser copies:
 
-A single-picture `avatar.json` from the first version is migrated into the history on first read.
+- `localStorage['dsh.account-avatar.v2']` — current image
+- `localStorage['dsh.account-avatar.radius.v3']` — corner slider value
+- `localStorage['dsh.account-avatar.shape.v2']` — three-way shape (host sync)
+- `localStorage['dsh.account-avatar.name.v1']` — custom name
+- `localStorage['dsh.account-avatar.account.v2']` — account identity cache
 
-## Limitations
+Each image is stored twice: a 256×256 original and a 96×96 thumbnail.
 
-- The avatar is repainted by one stylesheet keyed on the shipped `[data-avatar-status]` marker, or on a `data-ast-avatar` tag this plugin adds when that marker is absent — an account that never uploaded a picture renders the marker-less path, and the tag is what makes the replacement work there too. If a DSH release changes the launcher markup (a menu trigger no longer carrying `aria-haspopup`, or a seat that is no longer a square icon-bearing span), the tag cannot be placed and the replacement stops applying — nothing breaks, the native picture simply shows again.
-- The name is written into the seat's text node. If the shipped markup changes, or another plugin writes the same node, it falls back to the native name (Settings shows a warning).
-- With the browser library, clearing site data or switching browsers loses the pictures and the name; the Host library survives both.
-- Local personalisation only: your DeepSeek account is untouched, so other people, browsers and machines still see the account picture and name.
+## Known limitations
+
+- The avatar is repainted through `[data-avatar-status]` (or the plugin's own `data-ast-avatar`); if DSH changes the account menu structure the replacement silently stops.
+- The name is rewritten in the account slot's text node; structure changes or competing plugins degrade it to the native name.
+- With the browser library, clearing site data or switching browsers loses images and the name; the host library does not.
+- Purely device-local: the DeepSeek account itself is untouched.
+
+## Development
+
+```sh
+node build.mjs         # concatenate src/*.js into client.js
+node build.mjs --check # verify
+```
+
+The source is split into nine slices, `src/00-bootstrap.js` … `src/80-apply.js`, concatenated in order by `build.mjs`.
 
 ## License
 
-MIT
+MIT. Original implementation © LunateTy ([dsh-account-avatar](https://github.com/LunateTy/dsh-account-avatar)).
