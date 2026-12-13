@@ -1,0 +1,57 @@
+{
+  "name": "dsh-avatar",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Account avatar editor for DeepSeek Harness: upload, crop, history, and a continuous corner slider, embedded inside Settings - Account & balance.",
+  "license": "MIT",
+  "author": "opsiioo",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "avatar",
+    "profile-picture",
+    "sidebar",
+    "customization",
+    "account",
+    "settings"
+  ],
+  "homepage": "https://github.com/opsiioo/dsh-avatar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opsiioo/dsh-avatar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/opsiioo/dsh-avatar/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "build.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "forkedFrom": "dsh-account-avatar@0.2.1 by LunateTy"
+}

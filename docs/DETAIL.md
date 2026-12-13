@@ -1,0 +1,1 @@
+![Three saved pictures in Settings with the third selected, and the chosen one showing in the sidebar](preview.svg)
